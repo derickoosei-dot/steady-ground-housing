@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Steady Ground Housing · Recorded interview</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233e5a40'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='14' font-family='Georgia' fill='%23f4efe6'%3ESG%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <p class="mark">Steady Ground Housing</p>
+      <p class="top-tag">Recorded interview</p>
+    </div>
+  </header>
+  <div id="test-banner" class="test-banner" hidden>Test link. This practice interview is marked as TEST in the log. It is not an application.</div>
+  <main>
+    <section id="s-loading" class="screen">
+      <div class="card center">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading your interview…</p>
+      </div>
+    </section>
+
+    <section id="s-error" class="screen" hidden>
+      <div class="card">
+        <p id="err-kicker" class="kicker">Unavailable</p>
+        <h1 id="err-title">This link isn’t available</h1>
+        <p id="err-body">Use the link you were sent.</p>
+        <div class="actions">
+          <button id="btn-reload" class="btn btn-primary" type="button" hidden>Reload this page</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="s-welcome" class="screen" hidden>
+      <div class="card">
+        <p class="kicker">Live-in house manager</p>
+        <h1>Welcome, <span id="w-name">there</span>.</h1>
+        <p class="lead">This is a one-time recorded interview. Each question appears when it is your turn. You get a short countdown to read it. You are not recorded during that countdown. Recording starts on its own when the timer ends. There are no retakes, and the questions are not sent ahead of time.</p>
+        <div class="facts">
+          <div><strong id="w-total">8</strong><span>questions</span></div>
+          <div><strong id="w-read">20–30s</strong><span>to read</span></div>
+          <div><strong id="w-answer">2:00</strong><span>to answer</span></div>
+          <div><strong id="w-length">25 min</strong><span>about, in total</span></div>
+        </div>
+        <p id="w-deadline" class="deadline"></p>
+        <h2>How it works</h2>
+        <ul class="rules">
+          <li>You check your camera and microphone first. That check is not recorded.</li>
+          <li>When you start, the first question appears with a read countdown. Recording has not started.</li>
+          <li>Recording starts by itself at the end of the read countdown. You can also press “I’m ready” sooner.</li>
+          <li>Each answer has its own countdown. You can finish an answer early. When time runs out, that answer is saved.</li>
+          <li>You cannot pause, redo, or go back.</li>
+          <li>Once you start, closing this page uses up the link. Leave it open until the thank-you screen.</li>
+        </ul>
+        <h2>Before you begin</h2>
+        <ul class="rules">
+          <li>A quiet, well-lit place where your face is easy to see</li>
+          <li>A phone or computer with a camera and microphone</li>
+          <li>Safari on iPhone, or Chrome on an Android phone or computer</li>
+          <li id="w-time">About 25 minutes without interruptions</li>
+        </ul>
+        <div class="actions">
+          <button id="btn-to-check" class="btn btn-primary" type="button">Check camera and microphone</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="s-check" class="screen" hidden>
+      <div class="card">
+        <p class="kicker">Not recorded</p>
+        <h1>Camera and microphone</h1>
+        <p>When your browser asks, choose Allow. This preview is not saved.</p>
+        <div class="check-grid">
+          <div class="frame" data-state="check">
+            <video id="preview" autoplay playsinline muted></video>
+            <p id="preview-empty" class="frame-empty">Camera is off</p>
+          </div>
+          <div class="check-list">
+            <div id="ck-cam" class="check-row">
+              <span class="dot" aria-hidden="true"></span>
+              <div><strong>Camera</strong><small>Waiting for permission</small></div>
+            </div>
+            <div id="ck-mic" class="check-row">
+              <span class="dot" aria-hidden="true"></span>
+              <div>
+                <strong>Microphone</strong>
+                <small>Say a few words. The bar should move.</small>
+                <div class="meter" aria-hidden="true"><i id="mic-level"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p id="check-alert" class="alert" hidden></p>
+        <p id="check-hint" class="hint" hidden></p>
+        <label class="consent">
+          <input id="consent" type="checkbox">
+          <span>I understand I get one try at each question, recording starts on its own after the read countdown, I can’t redo an answer, and Steady Ground Housing will use the recording only to consider me for the live-in house manager role.</span>
+        </label>
+        <div class="actions">
+          <button id="btn-cam" class="btn btn-ghost" type="button">Turn on camera and microphone</button>
+          <button id="btn-begin" class="btn btn-primary" type="button" disabled>Start interview</button>
+        </div>
+        <p class="fine">Recording starts when the first read countdown ends. After you start, you can’t restart.</p>
+      </div>
+    </section>
+
+    <section id="s-question" class="screen" hidden>
+      <div class="card">
+        <div class="q-head">
+          <p id="q-count" class="kicker">Question</p>
+          <p id="idle-pill" class="pill pill-calm">Not recording</p>
+          <p id="rec-pill" class="pill pill-rec" hidden><span class="rec-dot" aria-hidden="true"></span> Recording</p>
+        </div>
+        <h1 id="q-text" class="q-text"></h1>
+        <div class="q-grid">
+          <div id="frame" class="frame" data-state="read">
+            <video id="live" autoplay playsinline muted></video>
+            <p id="cam-lost" class="cam-lost" hidden>Camera disconnected. Reconnect it if you can. This answer cannot be redone.</p>
+          </div>
+          <div class="timer-box">
+            <p id="phase-label" class="phase">Read the question</p>
+            <p id="clock" class="clock" aria-live="polite">0:25</p>
+            <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+            <p id="phase-help" class="phase-help">You are not being recorded. Recording starts when this timer ends.</p>
+            <button id="btn-ready" class="btn btn-primary" type="button">I’m ready — start recording</button>
+            <button id="btn-finish" class="btn btn-primary" type="button" hidden>Finish answer early</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="s-saving" class="screen" hidden>
+      <div class="card center">
+        <div class="spinner" aria-hidden="true"></div>
+        <h1 id="save-count">Saving your answer…</h1>
+        <p>Keep this page open until the next question, or the thank-you screen.</p>
+        <div class="bar save-bar" aria-hidden="true"><i id="save-bar"></i></div>
+        <p id="save-pct" class="fine">0%</p>
+        <p id="retry-note" class="alert" hidden>The connection blipped. Trying again…</p>
+      </div>
+    </section>
+
+    <section id="s-done" class="screen" hidden>
+      <div class="card center">
+        <p class="kicker">Submitted</p>
+        <h1>Thank you, <span id="d-name">there</span>.</h1>
+        <p class="lead">Your interview was submitted. Albert Ofori and Derick Osei will review your recording.</p>
+        <p id="d-test" hidden>This was a test. The log marks the row as TEST.</p>
+        <p>You can close this page. Your camera is off.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>Steady Ground Housing</p>
+    <p>Need help? Call or text <a id="foot-tel" href="tel:+17023812025">(702) 381-2025</a> · <a id="foot-sms" href="sms:+17023812025">Text</a></p>
+  </footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <noscript><p class="card">This interview needs JavaScript, a camera, and a microphone. Open the link in Safari or Chrome.</p></noscript>
+</body>
+</html>
